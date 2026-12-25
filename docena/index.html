@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docena · 10 mapas al día</title>
+  <meta name="description" content="Junta números hasta que todo valga 12. Diez mapas al día, tres vidas y contrarreloj.">
+  <meta name="theme-color" content="#1D1B2F">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body data-nivel="facil">
+  <header class="cabecera">
+    <h1 class="marca"><a class="volver" href="../" aria-label="Volver a Rompecocos" title="Todos los juegos de Rompecocos">‹</a><span class="marca-num">12</span>Docena</h1>
+    <div class="vidas" id="vidas" aria-label="Vidas"></div>
+    <button class="boton-icono" id="abrir-ayuda" type="button" aria-label="Cómo se juega">?</button>
+  </header>
+
+  <nav class="progreso" id="progreso" aria-label="Progreso de los 10 mapas"></nav>
+
+  <main id="principal">
+    <!-- Presentación de cada mapa -->
+    <section class="tarjeta" id="pantalla-intro" hidden>
+      <p class="aviso" id="intro-aviso"></p>
+      <p class="etiqueta" id="intro-nivel"></p>
+      <h2 id="intro-titulo"></h2>
+      <p id="intro-detalle"></p>
+      <button class="boton" id="empezar" type="button">Empezar</button>
+    </section>
+
+    <!-- Tablero -->
+    <section id="pantalla-juego" hidden>
+      <div class="barra-info">
+        <span id="juego-mapa"></span>
+        <span class="reloj" id="reloj" aria-live="off"></span>
+      </div>
+      <div class="tiempo" aria-hidden="true"><div class="tiempo-relleno" id="tiempo-relleno"></div></div>
+      <div class="tablero" id="tablero" role="grid" aria-label="Tablero"></div>
+      <p class="pista" id="pista">Toca una ficha y luego una vecina para juntarlas.</p>
+      <button class="boton-texto" id="rendirse" type="button">Rendirse y repetir el mapa (cuesta 1 vida)</button>
+    </section>
+
+    <!-- Vida perdida -->
+    <section class="tarjeta" id="pantalla-fallo" hidden>
+      <p class="etiqueta">Vida perdida</p>
+      <h2 id="fallo-titulo"></h2>
+      <p id="fallo-detalle"></p>
+      <button class="boton" id="reintentar" type="button">Repetir el mapa</button>
+    </section>
+
+    <!-- Fin del día -->
+    <section class="tarjeta" id="pantalla-fin" hidden>
+      <p class="etiqueta" id="fin-fecha"></p>
+      <h2 id="fin-titulo"></h2>
+      <p class="resultado" id="fin-resultado"></p>
+      <p id="fin-detalle"></p>
+      <button class="boton" id="compartir" type="button">Compartir resultado</button>
+      <p class="confirmacion" id="copiado" role="status"></p>
+      <p class="siguiente">Mapas nuevos en <strong id="cuenta-atras"></strong></p>
+    </section>
+  </main>
+
+  <dialog id="ayuda">
+    <h2>Cómo se juega</h2>
+    <ol>
+      <li>Toca una ficha y después una <strong>vecina</strong> (arriba, abajo, izquierda o derecha). También puedes arrastrarla.</li>
+      <li>Dos números se <strong>suman</strong>. Una ficha <span class="ficha-mini mult">×2</span> o <span class="ficha-mini mult">×3</span> <strong>multiplica</strong> el número con el que la juntes.</li>
+      <li>Ninguna ficha puede pasar de <strong>12</strong>. Un 12 ya está cerrado.</li>
+      <li>Superas el mapa cuando <strong>todas</strong> las fichas valen 12.</li>
+      <li>Pierdes una vida si te quedas sin jugadas o se acaba el tiempo. Tienes <strong>3 vidas</strong> para los 10 mapas.</li>
+    </ol>
+    <p class="ejemplo">
+      <span class="ficha-mini">5</span> + <span class="ficha-mini">7</span> = <span class="ficha-mini doce">12</span>
+      &nbsp;·&nbsp;
+      <span class="ficha-mini">6</span> <span class="ficha-mini mult">×2</span> = <span class="ficha-mini doce">12</span>
+    </p>
+    <p class="nota">Con el teclado: flechas para moverte, Enter para elegir ficha y una flecha para juntarla.</p>
+    <form method="dialog"><button class="boton">Entendido</button></form>
+  </dialog>
+
+  <script src="src/motor.js"></script>
+  <script src="src/mapas.js"></script>
+  <script src="src/app.js"></script>
+  <script data-goatcounter="https://rompecocos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
