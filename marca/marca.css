@@ -1,0 +1,67 @@
+/* Rompecocos · piezas de marca comunes a la portada y a todos los juegos:
+   fuente, colores, fichas, botón y el coco (marca/coco.js). */
+@font-face {
+  font-family: "Fredoka"; src: url("fuentes/Fredoka.ttf") format("truetype");
+  font-weight: 300 700; font-display: swap;
+}
+:root {
+  --cascara: #4A2618;      /* tinta: textos y cáscara */
+  --cascara-luz: #7C452B;
+  --pulpa: #FFFCF3;
+  --pulpa-sombra: #E6DAC3;
+  --cielo: #86DAE0;
+  --mar: #16939E;
+  --arena: #F7D793;
+  --mango: #FFBE3B;
+  --guayaba: #D43A2C;
+  --guayaba-sombra: #9E2419;
+  --fuente: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--fuente); color: var(--cascara); -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+/* Botón principal */
+.boton {
+  appearance: none; display: inline-block; border: 0; border-radius: 999px;
+  background: var(--guayaba); color: #fff; box-shadow: 0 5px 0 var(--guayaba-sombra);
+  font: 600 1.3rem/1.2 var(--fuente); text-align: center; text-decoration: none;
+  padding: 15px 34px 16px; min-width: 200px; cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background-color .15s;
+}
+.boton:hover { background: #E0483A; }
+.boton:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--guayaba-sombra); }
+
+/* Ficha suelta: número (cuadrada), multiplicador (roja) y 12 (medio coco) */
+.ficha {
+  --t: 52px;
+  display: inline-grid; place-items: center; flex: none; width: var(--t); height: var(--t);
+  border-radius: 24%; background: var(--pulpa); color: var(--cascara);
+  box-shadow: inset 0 calc(var(--t) * -.09) 0 var(--pulpa-sombra);
+  font-weight: 700; font-size: calc(var(--t) * .52); line-height: 1; font-variant-numeric: tabular-nums;
+}
+.ficha.mult { background: var(--guayaba); color: #fff; box-shadow: inset 0 calc(var(--t) * -.09) 0 var(--guayaba-sombra); }
+.ficha.doce { border-radius: 50%; background: var(--pulpa); border: calc(var(--t) * .11) solid var(--cascara-luz); box-shadow: inset 0 0 0 calc(var(--t) * .04) var(--pulpa-sombra); font-size: calc(var(--t) * .42); }
+
+/* El coco. data-golpes: 0 entero, 1 y 2 con grietas, 3 abierto */
+.coco { display: block; }
+.coco svg { display: block; width: 100%; height: auto; overflow: visible; }
+.coco .tapa { transform-origin: 170px 90px; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1); }
+.coco .grieta { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .15s; }
+.coco .premio { transform: translateY(46px) scale(.6); transform-origin: 100px 60px; opacity: 0; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .1s; }
+.coco .dentro { opacity: 0; }
+.coco[data-golpes="1"] .grieta { stroke-dashoffset: 62; }
+.coco[data-golpes="2"] .grieta { stroke-dashoffset: 24; }
+.coco[data-golpes="3"] .grieta { opacity: 0; }
+.coco[data-golpes="3"] .dentro { opacity: 1; }
+.coco[data-golpes="3"] .tapa { transform: translate(24px, -34px) rotate(38deg); }
+.coco[data-golpes="3"] .premio { transform: none; opacity: 1; }
+.coco .ojos { transform-origin: 100px 112px; animation: parpadeo 5s infinite; }
+@keyframes parpadeo { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+.coco.golpe svg { animation: golpe .28s ease-out; }
+@keyframes golpe { 0% { transform: scale(1.08, .9); } 45% { transform: translateX(5px) rotate(4deg); } 75% { transform: translateX(-3px) rotate(-2deg); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

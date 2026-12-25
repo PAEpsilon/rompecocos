@@ -1,0 +1,64 @@
+/* Portada de Rompecocos */
+body { background: var(--cascara); }
+
+.playa {
+  position: relative; overflow: hidden; background: var(--cielo);
+  min-height: min(100svh, 860px); padding: max(28px, env(safe-area-inset-top)) 20px 26px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
+}
+.fondo { position: absolute; inset: auto 0 0; width: 100%; height: 58%; }
+.palmera { position: absolute; right: -78px; bottom: 9%; width: 230px; }
+.cartel, .juguete { position: relative; text-align: center; }
+
+h1 { margin: 0; font-weight: 700; font-size: clamp(4.6rem, 23vw, 8.5rem); line-height: .8; letter-spacing: -.035em; }
+h1 span { display: block; }
+.cocos { display: flex; justify-content: center; align-items: baseline; }
+.medio {
+  width: .56em; height: .56em; margin: 0 .025em; border-radius: 50%; transform: translateY(.03em);
+  background: var(--pulpa); border: .125em solid var(--cascara-luz); box-shadow: inset 0 0 0 .035em var(--pulpa-sombra);
+}
+.lema { font-size: 1.3rem; font-weight: 500; line-height: 1.25; margin: 24px 0 18px; }
+.hoy { margin: 14px 0 0; font-weight: 600; }
+
+.juguete .coco {
+  width: clamp(180px, 27svh, 260px); margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 50%; touch-action: manipulation;
+}
+.juguete .coco:hover svg { transform: rotate(-3deg); }
+.toque { margin: 8px 0 0; font-weight: 600; font-size: 1.1rem; min-height: 1.3em; }
+
+.docena { background: var(--mango); padding: 58px 20px 62px; text-align: center; }
+h2 { margin: 0; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.docena h2 { font-size: clamp(3rem, 12vw, 4.8rem); }
+.resumen { font-size: 1.35rem; font-weight: 500; line-height: 1.3; margin: 12px auto 0; max-width: 26ch; }
+.pasos { list-style: none; margin: 40px auto; padding: 0; max-width: 1040px; display: grid; gap: 34px; }
+.pasos p { margin: 14px 0 0; font-size: 1.15rem; font-weight: 500; }
+.jugada { display: flex; justify-content: center; align-items: center; gap: 9px; }
+.jugada .ficha { --t: 66px; }
+.jugada b { font-size: 1.7rem; font-weight: 600; }
+.datos { margin: 0; font-size: 1.15rem; font-weight: 600; }
+
+.pronto { background: var(--mar); color: #fff; text-align: center; padding-top: 52px; overflow: hidden; }
+.enterrados { display: flex; justify-content: center; align-items: flex-end; gap: 14px; height: 88px; }
+.enterrados .coco { width: 96px; height: 78px; }
+.enterrados .coco:nth-child(1) { transform: translateY(8px) rotate(-9deg); }
+.enterrados .coco:nth-child(2) { width: 120px; height: 88px; }
+.enterrados .coco:nth-child(3) { transform: translateY(12px) rotate(11deg); }
+.orilla { position: relative; background: var(--arena); color: var(--cascara); padding: 34px 20px 48px; }
+.orilla h2 { font-size: 2rem; }
+.orilla p { margin: 10px 0 0; font-size: 1.15rem; }
+
+footer { color: #F3DFC6; text-align: center; padding: 28px 20px max(32px, env(safe-area-inset-bottom)); line-height: 1.45; }
+footer p { margin: 0 auto 4px; max-width: 60ch; }
+:focus-visible { outline: 4px solid var(--cascara); outline-offset: 4px; }
+
+@media (min-width: 800px) {
+  .playa { min-height: min(100svh, 760px); flex-direction: row; justify-content: center; align-items: center; gap: clamp(30px, 7vw, 110px); }
+  .palmera { right: 1%; bottom: 13%; width: clamp(230px, 24vw, 340px); }
+  .cartel { text-align: left; padding-bottom: 70px; }
+  .cocos { justify-content: flex-start; }
+  h1 { font-size: clamp(7rem, 12.5vw, 10.5rem); }
+  .juguete { align-self: flex-end; padding-bottom: 10px; }
+  .juguete .coco { width: 290px; }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+}
