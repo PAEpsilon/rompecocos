@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Docena · 10 mapas al día</title>
   <meta name="description" content="Junta números hasta que todo valga 12. Diez mapas al día, tres vidas y contrarreloj.">
-  <meta name="theme-color" content="#1D1B2F">
+  <meta name="theme-color" content="#86DAE0">
+  <link rel="icon" href="../../marca/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../marca/marca.css">
   <link rel="stylesheet" href="../estilos.css">
 </head>
 <body data-nivel="facil">
   <header class="cabecera">
-    <h1 class="marca"><span class="marca-num">12</span>Docena</h1>
+    <h1 class="marca">Docena</h1>
     <div class="vidas" id="vidas" aria-label="Vidas"></div>
     <button class="boton-icono" id="abrir-ayuda" type="button" aria-label="Cómo se juega">?</button>
   </header>
@@ -20,6 +22,7 @@
   <main id="principal">
     <!-- Presentación de cada mapa -->
     <section class="tarjeta" id="pantalla-intro" hidden>
+      <div class="coco" id="coco-intro" data-golpes="0"></div>
       <p class="aviso" id="intro-aviso"></p>
       <p class="etiqueta" id="intro-nivel"></p>
       <h2 id="intro-titulo"></h2>
@@ -41,6 +44,7 @@
 
     <!-- Vida perdida -->
     <section class="tarjeta" id="pantalla-fallo" hidden>
+      <div class="coco" id="coco-fallo" data-golpes="1"></div>
       <p class="etiqueta">Vida perdida</p>
       <h2 id="fallo-titulo"></h2>
       <p id="fallo-detalle"></p>
@@ -49,6 +53,7 @@
 
     <!-- Fin del día -->
     <section class="tarjeta" id="pantalla-fin" hidden>
+      <div class="coco" id="coco-fin" data-golpes="3"></div>
       <p class="etiqueta" id="fin-fecha"></p>
       <h2 id="fin-titulo"></h2>
       <p class="resultado" id="fin-resultado"></p>
@@ -59,20 +64,23 @@
     </section>
   </main>
 
-  <dialog id="ayuda">
-    <h2>Cómo se juega</h2>
-    <ol>
-      <li>Toca una ficha y después una <strong>vecina</strong> (arriba, abajo, izquierda o derecha). También puedes arrastrarla.</li>
-      <li>Dos números se <strong>suman</strong>. Una ficha <span class="ficha-mini mult">×2</span> o <span class="ficha-mini mult">×3</span> <strong>multiplica</strong> el número con el que la juntes.</li>
-      <li>Ninguna ficha puede pasar de <strong>12</strong>. Un 12 ya está cerrado.</li>
-      <li>Superas el mapa cuando <strong>todas</strong> las fichas valen 12.</li>
-      <li>Pierdes una vida si te quedas sin jugadas o se acaba el tiempo. Tienes <strong>3 vidas</strong> para los 10 mapas.</li>
-    </ol>
-    <p class="ejemplo">
-      <span class="ficha-mini">5</span> + <span class="ficha-mini">7</span> = <span class="ficha-mini doce">12</span>
-      &nbsp;·&nbsp;
-      <span class="ficha-mini">6</span> <span class="ficha-mini mult">×2</span> = <span class="ficha-mini doce">12</span>
-    </p>
+  <dialog id="ayuda" aria-labelledby="ayuda-titulo">
+    <h2 id="ayuda-titulo">Cómo se juega</h2>
+    <ul class="reglas">
+      <li>
+        <div class="regla"><span class="ficha">5</span><b>+</b><span class="ficha">7</span><b>=</b><span class="ficha doce">12</span></div>
+        <p>Toca una ficha y luego una <strong>vecina</strong>, o arrástrala encima. Se <strong>suman</strong>. En diagonal no vale.</p>
+      </li>
+      <li>
+        <div class="regla"><span class="ficha">6</span><span class="ficha mult">×2</span><b>=</b><span class="ficha doce">12</span></div>
+        <p>Las rojas <strong>multiplican</strong> el número con el que las juntes.</p>
+      </li>
+      <li>
+        <div class="regla"><span class="ficha">8</span><b>+</b><span class="ficha">6</span><b class="mal" role="img" aria-label="no se puede">✕</b></div>
+        <p>De <strong>12</strong> no se pasa. Un 12 ya está cerrado.</p>
+      </li>
+    </ul>
+    <p>Supera el mapa dejando <strong>todas las fichas a 12</strong>. Si se acaba el tiempo o te quedas sin jugadas, pierdes una de tus <strong>3 vidas</strong> para los 10 mapas.</p>
     <p class="nota">Con el teclado: flechas para moverte, Enter para elegir ficha y una flecha para juntarla.</p>
     <form method="dialog"><button class="boton">Entendido</button></form>
   </dialog>
@@ -80,6 +88,7 @@
     <script src="../src/motor.js"></script>
   <script src="../src/mapas.js"></script>
   <script>localStorage.clear(); localStorage.setItem("docena-v1-ayuda","1"); (function(){var q=new URLSearchParams(location.search), i=q.get("mapa"); if(i===null) return; i=Number(i); var f=Docena.hoy(), m=Docena.mapaParaJugar(f,i,window.DOCENA_MAPAS); localStorage.setItem("docena-v1", JSON.stringify({fecha:f, indice:i, vidas:Number(q.get("vidas")||3), fallos:[], celdas:m.celdas, limite:Date.now()+m.tiempo*1000-7000, terminado:false, inicio:Date.now(), fin:null}));})();</script>
+  <script src="../../marca/coco.js"></script>
   <script src="../src/app.js"></script>
   
 </body>

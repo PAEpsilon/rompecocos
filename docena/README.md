@@ -41,7 +41,7 @@ El último número son los procesos en paralelo. Volver a ejecutarlo solo añade
 
 ```
 index.html                    página del juego
-estilos.css                   aspecto
+estilos.css                   aspecto (la base común está en ../marca/)
 src/motor.js                  reglas, solucionador y generador (navegador y Node)
 src/app.js                    interfaz: tablero, reloj, vidas, guardado y compartir
 src/mapas.js                  mapas precalculados (generado)

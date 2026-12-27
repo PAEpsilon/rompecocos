@@ -54,13 +54,14 @@
     PANTALLAS.forEach((p) => { $(p).hidden = p !== id; });
   }
 
-  const corazon = '<svg class="vida" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  // Cada vida es un coco; al perderla se queda solo la silueta.
+  const vida = '<svg class="vida" viewBox="0 0 24 24" aria-hidden="true"><circle class="bola" cx="12" cy="12" r="10"/><g class="cara"><ellipse cx="8.4" cy="11" rx="1.6" ry="2"/><ellipse cx="15.6" cy="11" rx="1.6" ry="2"/><circle cx="12" cy="16" r="1.5"/></g></svg>';
 
   function pintarCabecera(vidaPerdida) {
     const v = $('vidas');
     v.innerHTML = '';
     for (let i = 0; i < D.VIDAS; i++) {
-      v.insertAdjacentHTML('beforeend', corazon);
+      v.insertAdjacentHTML('beforeend', vida);
       const svg = v.lastElementChild;
       if (i >= st.vidas) svg.classList.add('perdida');
       if (vidaPerdida && i === st.vidas) svg.classList.add('cae');
@@ -79,6 +80,8 @@
       p.appendChild(d);
     }
     document.body.dataset.nivel = D.ORDEN[Math.min(st.indice, TOTAL - 1)];
+    const tema = document.querySelector('meta[name="theme-color"]');
+    if (tema) tema.content = getComputedStyle(document.body).getPropertyValue('--fondo').trim();
   }
 
   function pantallaIntro(aviso) {
@@ -89,7 +92,9 @@
     $('intro-titulo').textContent = `Mapa ${st.indice + 1} de ${TOTAL}`;
     $('intro-detalle').textContent = `Tienes ${m.tiempo} segundos. El reloj empieza cuando pulses el botón.`;
     $('empezar').textContent = st.indice === 0 ? 'Empezar' : 'Siguiente mapa';
+    $('coco-intro').dataset.golpes = aviso ? 3 : D.VIDAS - st.vidas;
     mostrar('pantalla-intro');
+    if (aviso) window.Coco.astillas($('coco-intro'), 22);
     $('empezar').focus();
   }
 
@@ -210,17 +215,36 @@
   function mover(a, b) {
     const n = D.aplicar(st.celdas, a, b);
     if (!n) return;
+    deslizar(a, b);
     st.celdas = n;
     seleccion = null;
     foco = b;
     guardar();
     pintarTablero({ i: b, clase: n[b] === D.OBJETIVO ? 'cerrada' : 'pop' });
+    if (n[b] === D.OBJETIVO) window.Coco.astillas($('tablero').children[b], 9);
     vibrar(n[b] === D.OBJETIVO ? 25 : 10);
     const m = mapa(st.indice);
     const e = D.estado(m.w, m.h, n);
     if (e === 'ganado') { pararReloj(); setTimeout(mapaSuperado, 450); }
     else if (e === 'atascado') { pararReloj(); setTimeout(() => perderVida('atascado'), 500); }
     else pista('');
+  }
+
+  // Una copia de la ficha viaja hasta su destino; el tablero ya muestra el resultado.
+  function deslizar(a, b) {
+    const el = $('tablero').children[a], fin = $('tablero').children[b].getBoundingClientRect();
+    if (!el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    const copia = el.cloneNode(true);
+    copia.classList.add('viajera');
+    copia.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    copia.setAttribute('aria-hidden', 'true');
+    copia.tabIndex = -1;
+    document.body.appendChild(copia);
+    copia.animate(
+      [{ transform: 'none', opacity: 1 }, { transform: `translate(${fin.left - r.left}px, ${fin.top - r.top}px) scale(.7)`, opacity: .2 }],
+      { duration: 130, easing: 'ease-in' }
+    ).onfinish = () => copia.remove();
   }
 
   function vibrar(ms) { if (navigator.vibrate) navigator.vibrate(ms); }
@@ -251,7 +275,9 @@
     pintarCabecera(true);
     $('fallo-titulo').textContent = motivo === 'tiempo' ? 'Se acabó el tiempo' : motivo === 'rendirse' ? 'Te has rendido' : 'Sin salida';
     $('fallo-detalle').textContent = `${motivo === 'atascado' ? 'No queda ninguna jugada posible. ' : ''}Te ${st.vidas === 1 ? 'queda 1 vida' : `quedan ${st.vidas} vidas`}. El mapa vuelve a empezar con el reloj completo.`;
+    $('coco-fallo').dataset.golpes = D.VIDAS - st.vidas;
     mostrar('pantalla-fallo');
+    window.Coco.golpear($('coco-fallo'));
     $('reintentar').focus();
   }
 
@@ -282,14 +308,16 @@
       ? `Con ${st.vidas} de ${D.VIDAS} vidas${min !== null ? ` y en unos ${Math.max(1, min)} min` : ''}.`
       : `Te quedaste sin vidas en el mapa ${st.indice + 1} (${mapa(st.indice).nombreNivel.toLowerCase()}).`;
     $('copiado').textContent = '';
+    $('coco-fin').dataset.golpes = n === TOTAL ? 3 : 2;
     mostrar('pantalla-fin');
+    if (n === TOTAL) window.Coco.astillas($('coco-fin'), 30);
     cuentaAtras();
   }
 
   function textoCompartir() {
     const n = superados();
     let linea = '';
-    for (let i = 0; i < TOTAL; i++) linea += i < n ? '■' : (i === st.indice && st.vidas === 0 ? '×' : '□');
+    for (let i = 0; i < TOTAL; i++) linea += i < n ? '🥥' : (i === st.indice && st.vidas === 0 ? '💥' : '⚪');
     return `Docena ${fechaCorta()}\n${n}/${TOTAL} · ${st.vidas}/${D.VIDAS} vidas\n${linea}`;
   }
 
@@ -335,8 +363,27 @@
     if (!c) return;
     arrastre = { i: Number(c.dataset.i), x: e.clientX, y: e.clientY, id: e.pointerId };
   });
+  // La ficha sigue al dedo mientras se arrastra.
+  function soltar() {
+    const el = arrastre && tablero.children[arrastre.i];
+    if (el) { el.style.transform = ''; el.classList.remove('arrastrada'); }
+  }
+  tablero.addEventListener('pointermove', (e) => {
+    if (!arrastre || e.pointerId !== arrastre.id) return;
+    const v = st.celdas && st.celdas[arrastre.i];
+    const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
+    const el = tablero.children[arrastre.i];
+    if (!v || v === D.OBJETIVO || !el) return;
+    if (!el.classList.contains('arrastrada')) {
+      if (Math.hypot(dx, dy) <= 14) return;
+      el.classList.add('arrastrada');
+      tablero.setPointerCapture(e.pointerId);
+    }
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+  });
   tablero.addEventListener('pointerup', (e) => {
     if (!arrastre || e.pointerId !== arrastre.id) return;
+    soltar();
     const origen = arrastre.i;
     const lejos = Math.hypot(e.clientX - arrastre.x, e.clientY - arrastre.y) > 14;
     arrastre = null;
@@ -353,7 +400,7 @@
     }
     if (!lejos) elegir(origen);
   });
-  tablero.addEventListener('pointercancel', () => { arrastre = null; });
+  tablero.addEventListener('pointercancel', () => { soltar(); arrastre = null; });
   // Enter y espacio llegan como click sin puntero (detail === 0)
   tablero.addEventListener('click', (e) => {
     if (e.detail !== 0) return;

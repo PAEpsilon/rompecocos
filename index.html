@@ -5,86 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rompecocos · Juegos de un ratito para darle al coco</title>
   <meta name="description" content="Juegos cortos de cálculo y lógica, en el navegador, sin registro y gratis.">
-  <meta name="theme-color" content="#1D1B2F">
-  <style>
-    :root { --fondo: #F4EFE6; --tinta: #1D1B2F; --suave: #6B6878; --ficha: #FFFFFF; --borde: #D9D2C3; --doce: #1B998B; --mult: #E4572E; --medio: #E09F1F; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body {
-      min-height: 100dvh; background: var(--fondo); color: var(--tinta);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      padding: max(24px, env(safe-area-inset-top)) 18px 32px;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .contenedor { width: 100%; max-width: 640px; }
-    header { margin: 12px 0 28px; }
-    .logo { display: flex; gap: 6px; margin-bottom: 14px; }
-    .logo span {
-      width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
-      font-weight: 800; border: 2px solid var(--tinta); box-shadow: 0 3px 0 var(--tinta); background: var(--ficha);
-    }
-    .logo span:nth-child(2) { background: var(--mult); color: #fff; }
-    .logo span:nth-child(3) { background: var(--doce); border-color: var(--doce); color: #fff; box-shadow: none; }
-    h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); margin: 0; letter-spacing: -0.03em; }
-    .lema { font-size: 1.15rem; color: var(--suave); margin: 6px 0 0; }
-    h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--suave); margin: 0 0 12px; }
-    .juegos { display: grid; gap: 14px; }
-    .juego {
-      display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center;
-      background: var(--ficha); border: 2px solid var(--tinta); border-radius: 16px; padding: 18px;
-      color: inherit; text-decoration: none; box-shadow: 0 4px 0 var(--tinta);
-      transition: transform .12s, box-shadow .12s;
-    }
-    a.juego:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--tinta); }
-    a.juego:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--tinta); }
-    .icono {
-      width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
-      background: var(--tinta); color: var(--fondo); font-weight: 800; font-size: 1.6rem;
-    }
-    .juego h3 { margin: 0 0 4px; font-size: 1.3rem; }
-    .juego p { margin: 0; color: var(--suave); line-height: 1.4; }
-    .datos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .datos span { font-size: .78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--fondo); }
-    .proximamente { border-style: dashed; box-shadow: none; background: transparent; }
-    .proximamente .icono { background: var(--borde); color: var(--suave); }
-    footer { margin-top: 36px; color: var(--suave); font-size: .85rem; line-height: 1.5; }
-    :focus-visible { outline: 3px solid var(--doce); outline-offset: 3px; }
-  </style>
+  <meta name="theme-color" content="#86DAE0">
+  <meta property="og:title" content="Rompecocos">
+  <meta property="og:description" content="Juegos de un ratito para darle al coco.">
+  <meta property="og:image" content="https://paepsilon.github.io/rompecocos/marca/compartir.png">
+  <meta property="og:url" content="https://paepsilon.github.io/rompecocos/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="marca/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="marca/icono-180.png">
+  <link rel="stylesheet" href="marca/marca.css">
+  <link rel="stylesheet" href="portada.css">
 </head>
 <body>
-  <div class="contenedor">
-    <header>
-      <div class="logo" aria-hidden="true"><span>5</span><span>×2</span><span>12</span></div>
-      <h1>Rompecocos</h1>
+  <header class="playa">
+    <svg class="fondo" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="885" cy="96" r="70" fill="#FFF1B8"/>
+      <path d="M0 250h1600v250H0z" fill="#16939E"/>
+      <path d="M0 250h1600v26H0z" fill="#4FBAC0"/>
+      <path d="M430 306h90M610 336h140M900 300h120M1080 340h80M300 350h70M770 288h50" stroke="#7FD3D6" stroke-width="7" stroke-linecap="round"/>
+      <path d="M0 372c220-34 420 12 700-6s520-40 900-4v138H0z" fill="#FFFCF3"/>
+      <path d="M0 388c220-34 420 12 700-6s520-40 900-4v122H0z" fill="#F7D793"/>
+    </svg>
+    <svg class="palmera" viewBox="0 0 300 460" aria-hidden="true">
+      <path d="M118 460c-4-120 8-220 42-318l20 7c-30 98-36 196-26 311z" fill="#7C452B"/>
+      <path d="M124 380l31 5M126 330l29 5M131 282l28 6M139 236l27 7M150 192l25 8" stroke="#4A2618" stroke-width="6"/>
+      <g fill="#0F7A55"><path d="M170 146C120 96 60 96 14 150c48-18 100-14 156-4z"/><path d="M170 146C190 80 240 58 296 84c-50 6-92 28-126 62z"/><path d="M170 146C146 76 104 40 48 40c44 28 84 62 122 106z"/></g>
+      <g fill="#18A06C"><path d="M170 146C104 134 58 172 48 236c32-44 72-74 122-90z"/><path d="M170 146c62-22 112 10 126 76-34-42-76-66-126-76z"/><path d="M170 146C164 80 186 30 226 8c-16 46-32 90-56 138z"/></g>
+      <circle cx="160" cy="160" r="17" fill="#4A2618"/><circle cx="187" cy="164" r="17" fill="#643520"/>
+    </svg>
+
+    <div class="cartel">
+      <h1 aria-label="Rompecocos">
+        <span aria-hidden="true">Rompe</span>
+        <span aria-hidden="true" class="cocos">c<i class="medio"></i>c<i class="medio"></i>s</span>
+      </h1>
       <p class="lema">Juegos de un ratito para darle al coco.</p>
-    </header>
+      <a class="boton" id="jugar" href="docena/">Jugar a Docena</a>
+      <p class="hoy" id="hoy" hidden></p>
+    </div>
+    <div class="juguete">
+      <button class="coco" id="coco" type="button" data-golpes="0" aria-label="Romper el coco"></button>
+      <p class="toque" id="toque" aria-live="polite">Dale un golpe</p>
+    </div>
+  </header>
 
-    <main>
-      <h2>Juegos</h2>
-      <div class="juegos">
-        <a class="juego" href="docena/">
-          <div class="icono" aria-hidden="true">12</div>
-          <div>
-            <h3>Docena</h3>
-            <p>Junta números vecinos hasta que todo valga 12. Cuidado con los multiplicadores.</p>
-            <div class="datos"><span>10 mapas al día</span><span>3 vidas</span><span>Contrarreloj</span></div>
-          </div>
-        </a>
-        <div class="juego proximamente">
-          <div class="icono" aria-hidden="true">?</div>
-          <div>
-            <h3>Próximamente</h3>
-            <p>Más juegos de cálculo y de ingenio en camino.</p>
-          </div>
-        </div>
+  <main>
+    <section class="docena" aria-labelledby="t-docena">
+      <h2 id="t-docena">Docena</h2>
+      <p class="resumen">Junta números vecinos hasta que todo valga 12.</p>
+      <ul class="pasos">
+        <li>
+          <div class="jugada" aria-hidden="true"><span class="ficha">5</span><b>+</b><span class="ficha">7</span><b>=</b><span class="ficha doce">12</span></div>
+          <p>Los números se suman.</p>
+        </li>
+        <li>
+          <div class="jugada" aria-hidden="true"><span class="ficha">6</span><span class="ficha mult">×2</span><b>=</b><span class="ficha doce">12</span></div>
+          <p>Las fichas rojas multiplican.</p>
+        </li>
+        <li>
+          <div class="jugada" aria-hidden="true"><span class="ficha doce">12</span><span class="ficha doce">12</span><span class="ficha doce">12</span></div>
+          <p>¿Todo a 12? Mapa superado.</p>
+        </li>
+      </ul>
+      <p class="datos">10 mapas nuevos cada día, 3 vidas y el reloj en marcha.</p>
+    </section>
+
+    <section class="pronto">
+      <div class="enterrados" aria-hidden="true"><div class="coco" data-golpes="0"></div><div class="coco" data-golpes="0"></div><div class="coco" data-golpes="0"></div></div>
+      <div class="orilla">
+        <h2>Próximamente</h2>
+        <p>Más juegos de cálculo y de ingenio en camino.</p>
       </div>
-    </main>
+    </section>
+  </main>
 
-    <footer>
-      Gratis, sin registro y sin anuncios. Tu progreso se guarda solo en tu navegador.<br>
-      Contamos visitas de forma anónima con GoatCounter, sin cookies.
-    </footer>
-  </div>
+  <footer>
+    <p>Gratis, sin registro y sin anuncios. Tu progreso se guarda solo en tu navegador.</p>
+    <p>Contamos visitas de forma anónima con GoatCounter, sin cookies.</p>
+  </footer>
+
+  <script src="marca/coco.js"></script>
+  <script src="portada.js"></script>
   <script data-goatcounter="https://rompecocos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
